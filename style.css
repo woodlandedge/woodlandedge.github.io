@@ -1,0 +1,168 @@
+/* Woodland Edge – skraj lasu o świcie
+   mgła   #E6ECE7  tło
+   brzoza #F7F9F6  jasne płaszczyzny
+   świerk #142620  tekst i ciemne sekcje
+   mech   #4C6B3C  linki i przyciski
+   paproć #9DB09A  linie, drugi plan
+   latarnia #E4A63A tylko światło: Latarnik i latarnia w lesie */
+
+@font-face {
+  font-family: "Bitter";
+  src: url("fonts/bitter-var.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("fonts/firasans-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("fonts/firasans-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("fonts/firasans-semibold.woff") format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --mgla: #E6ECE7;
+  --brzoza: #F7F9F6;
+  --swierk: #142620;
+  --mech: #4C6B3C;
+  --paproc: #9DB09A;
+  --szary: #5B6E63;
+  --latarnia: #E4A63A;
+  --serif: "Bitter", "Rockwell", Georgia, serif;
+  --sans: "Fira Sans", "Segoe UI", system-ui, sans-serif;
+  --wrap: min(1120px, 100% - 3rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--mgla);
+  color: var(--swierk);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--mech); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--swierk); }
+:focus-visible { outline: 3px solid var(--latarnia); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3 { font-family: var(--serif); color: var(--swierk); margin: 0; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  background: var(--swierk); color: var(--brzoza); padding: .6rem 1rem; text-decoration: none;
+}
+.skip:focus { top: 1rem; }
+
+/* nagłówek */
+.top {
+  width: var(--wrap); margin: 0 auto; padding: 1.5rem 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font: 600 1.25rem/1 var(--serif); color: var(--swierk); text-decoration: none;
+}
+.brand img { border-radius: 9px; }
+.top nav { display: flex; gap: 1.6rem; }
+.top nav a { color: var(--swierk); text-decoration: none; font-weight: 600; font-size: .98rem; }
+.top nav a:hover { color: var(--mech); text-decoration: underline; }
+
+/* hero: tekst nad polaną, las z prawej */
+.hero { position: relative; overflow: hidden; padding-top: clamp(2rem, 6vw, 5rem); }
+.hero-text { width: var(--wrap); margin: 0 auto; position: relative; z-index: 1; }
+.hero h1 {
+  font-weight: 700; letter-spacing: -0.02em;
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem); line-height: 1.04;
+  max-width: 13ch;
+}
+.lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 34rem; margin: 1.6rem 0 0; color: var(--swierk); }
+.actions { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; margin: 2.2rem 0 0; }
+
+.button {
+  display: inline-block; background: var(--mech); color: var(--brzoza);
+  font: 600 1rem/1 var(--sans); padding: 1rem 1.4rem; border-radius: 4px; text-decoration: none;
+}
+.button:hover { background: var(--swierk); color: var(--brzoza); }
+.quiet { font-weight: 600; }
+
+.forest { display: block; width: 100%; height: clamp(150px, 19vw, 260px); margin-top: clamp(-6rem, -6vw, -2rem); }
+.forest-back { fill: var(--paproc); opacity: .55; }
+.forest-front { fill: var(--swierk); }
+.forest-ground { fill: var(--swierk); }
+.forest-line { fill: none; stroke: var(--latarnia); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
+.forest-lamp { fill: var(--latarnia); }
+.forest-glow { fill: var(--latarnia); opacity: .25; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .forest-line { stroke-dashoffset: 1; animation: draw 2.4s cubic-bezier(.4, 0, .2, 1) .3s forwards; }
+  .forest-lamp, .forest-glow { opacity: 0; animation: lamp .6s ease-out 2.5s forwards; }
+  .forest-glow { animation-name: glow; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes lamp { to { opacity: 1; } }
+@keyframes glow { to { opacity: .25; } }
+
+/* sekcje */
+main > section:not(.hero) { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+
+.services { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem 4rem; }
+.services h2, .story h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 600; }
+.services ul { list-style: none; margin: 0; padding: 0; }
+.services li { padding: 1.6rem 0; border-top: 1px solid var(--paproc); }
+.services li:last-child { border-bottom: 1px solid var(--paproc); }
+.services h3 { font-size: 1.45rem; font-weight: 600; }
+.services li p { margin: .5rem 0 0; max-width: 36rem; }
+.services .stack { color: var(--szary); font-size: .95rem; }
+
+.lighthouse { background: var(--swierk); color: var(--mgla); }
+.lighthouse-inner { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: start; }
+.lighthouse-inner img { border-radius: 26px; box-shadow: 0 0 0 1px rgba(228, 166, 58, .25), 0 18px 60px rgba(228, 166, 58, .18); }
+.lighthouse h2 { color: var(--brzoza); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+.lighthouse p { max-width: 38rem; margin: 1rem 0 0; }
+.lighthouse .status { color: #B8C7BC; font-style: italic; }
+.button-lamp { background: var(--latarnia); color: var(--swierk); margin-top: 1.8rem; }
+.button-lamp:hover { background: var(--brzoza); color: var(--swierk); }
+.lighthouse a:focus-visible { outline-color: var(--brzoza); }
+
+.story { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem 4rem; }
+.story p { margin: 0 0 1rem; max-width: 36rem; }
+
+.contact { background: var(--brzoza); border-top: 1px solid var(--paproc); }
+.contact > * { width: var(--wrap); margin-left: auto; margin-right: auto; }
+.contact h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; max-width: 24ch; margin-left: max(1.5rem, calc((100% - 1120px) / 2)); }
+.contact .mail { margin-top: 1.4rem; }
+.contact .mail a {
+  font: 700 clamp(1.7rem, 5.2vw, 3.6rem)/1.1 var(--serif); letter-spacing: -0.015em;
+  color: var(--swierk); text-decoration-color: var(--latarnia); text-decoration-thickness: 3px; text-underline-offset: .16em;
+  overflow-wrap: anywhere;
+}
+.contact .mail a:hover { color: var(--mech); }
+.contact .more { margin-top: 1.2rem; color: var(--szary); }
+
+.bottom { width: var(--wrap); margin: 0 auto; padding: 2rem 0 2.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--szary); font-size: .92rem; }
+.bottom p { margin: 0; }
+
+@media (max-width: 760px) {
+  .services, .story { grid-template-columns: 1fr; gap: 1rem; }
+  .lighthouse-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .lighthouse-inner img { width: 88px; height: 88px; border-radius: 20px; }
+  .top nav { gap: 1.1rem; }
+  .forest { margin-top: 1.5rem; }
+}
