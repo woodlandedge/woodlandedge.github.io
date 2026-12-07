@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Woodland Edge">
+  <rect width="512" height="512" rx="112" fill="#142620"/>
+  <!-- poświata latarni nad skrajem lasu -->
+  <circle cx="372" cy="176" r="64" fill="#E4A63A" opacity="0.16"/>
+  <circle cx="372" cy="176" r="22" fill="#E4A63A"/>
+  <!-- trzy świerki rosnące w prawo: skraj lasu -->
+  <g fill="#E6ECE7">
+    <path d="M150 262 L178 316 L166 316 L196 372 L180 372 L212 410 L88 410 L120 372 L104 372 L134 316 L122 316 Z" opacity="0.55"/>
+    <path d="M236 196 L272 266 L256 266 L294 338 L274 338 L314 410 L158 410 L198 338 L178 338 L216 266 L200 266 Z" opacity="0.8"/>
+    <path d="M330 232 L362 294 L348 294 L382 358 L364 358 L400 410 L260 410 L296 358 L278 358 L312 294 L298 294 Z"/>
+  </g>
+  <!-- linia skraju lasu -->
+  <rect x="72" y="410" width="368" height="14" rx="7" fill="#4C6B3C"/>
+</svg>
