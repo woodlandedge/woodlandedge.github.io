@@ -135,6 +135,7 @@ main > section:not(.hero) { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .lighthouse-inner { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: start; }
 .lighthouse-inner img { border-radius: 26px; box-shadow: 0 0 0 1px rgba(228, 166, 58, .25), 0 18px 60px rgba(228, 166, 58, .18); }
 .lighthouse h2 { color: var(--brzoza); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+.lighthouse h2 .nik { color: #FFD166; } /* kolor znaku Latarnika, jak w logo i banerze projektu */
 .lighthouse p { max-width: 38rem; margin: 1rem 0 0; }
 .lighthouse .status { color: #B8C7BC; font-style: italic; }
 .button-lamp { background: var(--latarnia); color: var(--swierk); margin-top: 1.8rem; }
