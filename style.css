@@ -102,7 +102,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--swierk); margin: 0; }
 .button:hover { background: var(--swierk); color: var(--brzoza); }
 .quiet { font-weight: 600; }
 
-.forest { display: block; width: 100%; height: clamp(150px, 19vw, 260px); margin-top: clamp(-6rem, -6vw, -2rem); }
+.forest { display: block; width: 100%; height: max(150px, 19vw); margin-top: clamp(-6rem, -6vw, -2rem); }
 .forest-back { fill: var(--paproc); opacity: .55; }
 .forest-front { fill: var(--swierk); }
 .forest-ground { fill: var(--swierk); }
