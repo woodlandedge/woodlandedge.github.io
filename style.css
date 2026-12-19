@@ -106,9 +106,11 @@ h1, h2, h3 { font-family: var(--serif); color: var(--swierk); margin: 0; }
 .forest-back { fill: var(--paproc); opacity: .55; }
 .forest-front { fill: var(--swierk); }
 .forest-ground { fill: var(--swierk); }
-.forest-line { fill: none; stroke: var(--latarnia); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
+/* Bez vector-effect: non-scaling-stroke, bo w Chrome skracał rysowaną linię, gdy las jest powiększony. Grubość rośnie więc razem z lasem. */
+.forest-line { fill: none; stroke: var(--latarnia); stroke-width: 1.7; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .forest-lamp { fill: var(--latarnia); }
 .forest-glow { fill: var(--latarnia); opacity: .25; }
+@media (max-width: 1000px) { .forest-line { stroke-width: 3.6; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .forest-line { stroke-dashoffset: 1; animation: draw 2.4s cubic-bezier(.4, 0, .2, 1) .3s forwards; }
