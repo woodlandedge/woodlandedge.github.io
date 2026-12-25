@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = await p.chromium.launch(args=["--no-sandbox"])
         for name, w, h, full in (("desktop", 1440, 900, True), ("mobile", 390, 844, True)):
             pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
             await pg.goto("file:///home/claude/we-site/index.html")
