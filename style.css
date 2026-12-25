@@ -114,7 +114,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--swierk); margin: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .forest-line { stroke-dashoffset: 1; animation: draw 2.4s cubic-bezier(.4, 0, .2, 1) .3s forwards; }
-  .forest-lamp, .forest-glow { opacity: 0; animation: lamp .6s ease-out 2.5s forwards; }
+  .forest-lamp, .forest-glow { opacity: 0; animation: lamp .6s ease-out 1.4s forwards; }
   .forest-glow { animation-name: glow; }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -151,6 +151,7 @@ main > section:not(.hero) { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .contact > * { width: var(--wrap); margin-left: auto; margin-right: auto; }
 .contact h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; max-width: 24ch; margin-left: max(1.5rem, calc((100% - 1120px) / 2)); }
 .contact .mail { margin-top: 1.4rem; }
+.contact .mail + .mail { margin-top: .7rem; }
 .contact .mail a {
   font: 700 clamp(1.7rem, 5.2vw, 3.6rem)/1.1 var(--serif); letter-spacing: -0.015em;
   color: var(--swierk); text-decoration-color: var(--latarnia); text-decoration-thickness: 3px; text-underline-offset: .16em;
@@ -162,7 +163,43 @@ main > section:not(.hero) { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .bottom { width: var(--wrap); margin: 0 auto; padding: 2rem 0 2.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--szary); font-size: .92rem; }
 .bottom p { margin: 0; }
 
+/* przegląd: trzy kroki na jasnym pasie */
+.start { background: var(--brzoza); }
+.start { border-top: 1px solid var(--paproc); border-bottom: 1px solid var(--paproc); }
+.start-inner { width: var(--wrap); margin: 0 auto; }
+.start h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 700; letter-spacing: -0.015em; max-width: 22ch; line-height: 1.12; }
+.start ol { list-style: none; counter-reset: krok; margin: 2.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.start li { counter-increment: krok; }
+.start li::before { content: counter(krok); display: block; font: 700 2.6rem/1 var(--serif); color: var(--mech); margin-bottom: .8rem; }
+.start h3 { font-size: 1.3rem; font-weight: 600; }
+.start li p { margin: .5rem 0 0; }
+
+/* cennik: kolumny rozdzielone linią, bez kart */
+.prices { width: var(--wrap); margin: 0 auto; }
+.prices h2, .where h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 600; }
+.price-lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 38rem; margin: 1rem 0 0; }
+.price-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2rem; border-top: 3px solid var(--swierk); border-bottom: 1px solid var(--paproc); }
+.price-grid > div { padding: 1.8rem 2.5rem 2rem 0; }
+.price-grid > div + div { padding: 1.8rem 0 2rem 2.5rem; border-left: 1px solid var(--paproc); }
+.price-grid h3 { font-size: 1.45rem; font-weight: 600; }
+.price-grid p { margin: .6rem 0 0; max-width: 32rem; }
+
+.where { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem 4rem; }
+main > section.where { padding-top: 0; }
+.where dl { margin: 0; }
+.where dl > div { display: grid; grid-template-columns: 10rem 1fr; gap: .3rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--paproc); }
+.where dl > div:last-child { border-bottom: 1px solid var(--paproc); }
+.where dt { font-weight: 600; }
+.where dd { margin: 0; }
+main > section.apps { padding-top: 0; }
+
 @media (max-width: 760px) {
+  .start ol, .price-grid, .where { grid-template-columns: 1fr; }
+  .start ol { gap: 1.8rem; }
+  .price-grid > div, .price-grid > div + div { padding: 1.4rem 0; border-left: 0; }
+  .price-grid > div + div { border-top: 1px solid var(--paproc); }
+  .where { gap: 1rem; }
+  .where dl > div { grid-template-columns: 1fr; }
   .services, .story { grid-template-columns: 1fr; gap: 1rem; }
   .lighthouse-inner { grid-template-columns: 1fr; gap: 1.5rem; }
   .lighthouse-inner img { width: 88px; height: 88px; border-radius: 20px; }
